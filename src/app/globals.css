@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+:root {
+  --brand-orange:      #CB5430;
+  --brand-orange-mid:  #ED7542;
+  --brand-orange-soft: #FEF5E7;
+  --brand-cream:       #FFF8E6;
+  --brand-purple:      #2C1F50;
+  --brand-text:        #262626;
+  --brand-muted:       #8E8E93;
+  --brand-gray:        #F2F2F7;
+  --brand-border:      #D1D0D9;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  @apply antialiased;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--brand-gray);
+  color: var(--brand-text);
+  overscroll-behavior: none;
+}
+
+/* ── Mobile container centered on desktop ─────────────────────────────────── */
+.app-shell {
+  @apply relative mx-auto bg-white min-h-screen flex flex-col;
+  max-width: 480px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.15);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ── Skeleton shimmer ─────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e8e8e8 37%,
+    #f0f0f0 63%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* ── Horizontal scroll hide scrollbar ───────────────────────────────────────── */
+.scroll-x {
+  @apply flex gap-3 overflow-x-auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-x::-webkit-scrollbar { display: none; }
+.scroll-x > * { scroll-snap-align: start; }
+
+/* ── Carousel dots ──────────────────────────────────────────────────────────── */
+.carousel-dot {
+  @apply w-2 h-2 rounded-full transition-all duration-300 bg-white/40;
+}
+.carousel-dot.active {
+  @apply w-5 bg-white;
+}
+
+/* ── Active bottom nav icon ─────────────────────────────────────────────────── */
+.nav-icon-active { color: var(--brand-orange); }
+.nav-icon-inactive { color: var(--brand-muted); }
+
+/* ── Product card hover ──────────────────────────────────────────────────────── */
+.product-card {
+  @apply transition-all duration-200 active:scale-95 cursor-pointer;
+}
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+/* ── Badge "BEST SELLER" ─────────────────────────────────────────────────────── */
+.badge-bestseller {
+  background: var(--brand-orange);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  padding: 4px 6px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(203,84,48,0.4);
+}
+
+/* ── Countdown timer ─────────────────────────────────────────────────────────── */
+.countdown-digit {
+  background: var(--brand-orange);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+  min-width: 22px;
+  text-align: center;
+}
+
+/* ── Promotion card status badge ─────────────────────────────────────────────── */
+.status-active {
+  background: rgba(203,84,48,0.1);
+  color: var(--brand-orange);
+  border: 1px solid rgba(203,84,48,0.3);
+}
+
+/* ── Input focus ──────────────────────────────────────────────────────────────── */
+input:focus { outline: none; }
+
+/* ── Safe area for bottom nav ────────────────────────────────────────────────── */
+.bottom-nav-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
